@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Greenchoice integration, created from the Gladys JavaScript template.
+- Greenchoice cloud client (variable and dynamic contracts, Netherlands): daily electricity and gas meters, refreshed at the user's interval.
+- Scene triggers `price_changed` and `sync_failed`, scene action `refresh_data`, dashboard widget `greenchoice_overview`, and a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; `countries: ["NL"]`, `transports: ["cloud"]`.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The template's demonstration devices (weather station, light, plug, switch, motion sensor, camera) and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-greenchoice/commits/main

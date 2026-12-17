@@ -1,8 +1,6 @@
 # Greenchoice
 
-Contrats variables et dynamiques
-
-_Intégration Greenchoice pour Gladys Assistant._
+Prices and daily usage of a Greenchoice variable or dynamic energy contract (Netherlands, cloud).
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
