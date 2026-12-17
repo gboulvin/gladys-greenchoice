@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b6b3a"/>
+      <stop offset="1" stop-color="#7cc242"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="200" r="110" fill="#ffffff" fill-opacity="0.15"/>
+  <!-- leaf -->
+  <path d="M400 110 C500 120 530 210 480 280 C420 330 340 300 320 230 C310 170 350 120 400 110 Z" fill="#ffffff"/>
+  <path d="M345 270 C385 220 425 180 465 150" stroke="#0b6b3a" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <!-- lightning bolt -->
+  <path d="M410 175 L375 235 H405 L392 280 L440 215 H410 Z" fill="#f5c518"/>
+  <text x="400" y="400" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="700" fill="#ffffff" text-anchor="middle">Greenchoice</text>
+  <text x="400" y="452" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#ffffff" fill-opacity="0.9" text-anchor="middle">Variable &amp; dynamic energy contracts</text>
+</svg>

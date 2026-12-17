@@ -3,177 +3,314 @@
   "type": "device",
   "name": "Greenchoice",
   "description": {
-    "en": "Contrats variables et dynamiques",
-    "fr": "Intégration Greenchoice pour Gladys Assistant.",
-    "de": "Greenchoice-Integration für Gladys Assistant.",
-    "es": "Integración de Greenchoice para Gladys Assistant."
+    "en": "Prices and usage of your Greenchoice variable or dynamic energy contract",
+    "fr": "Tarifs et consommation de votre contrat d'énergie Greenchoice variable ou dynamique",
+    "de": "Preise und Verbrauch Ihres variablen oder dynamischen Greenchoice-Energievertrags",
+    "es": "Tarifas y consumo de su contrato de energía Greenchoice variable o dinámico"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-greenchoice:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-greenchoice/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your Greenchoice customer account (Mijn Greenchoice) and give the number of the contract to follow. Works for variable and dynamic contracts.",
+        "fr": "Connectez-vous avec votre compte client Greenchoice (Mijn Greenchoice) et indiquez le numéro du contrat à suivre. Fonctionne pour les contrats variables et dynamiques.",
+        "de": "Melden Sie sich mit Ihrem Greenchoice-Kundenkonto (Mijn Greenchoice) an und geben Sie die Nummer des Vertrags an. Funktioniert für variable und dynamische Verträge.",
+        "es": "Inicie sesión con su cuenta de cliente Greenchoice (Mijn Greenchoice) e indique el número del contrato. Funciona con contratos variables y dinámicos."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.greenchoice.nl/",
+          "label": {
+            "en": "Greenchoice website",
+            "fr": "Site de Greenchoice",
+            "de": "Greenchoice-Website",
+            "es": "Sitio de Greenchoice"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "contract_id",
+      "type": "string",
+      "label": {
+        "en": "Contract number",
+        "fr": "Numéro de contrat",
+        "de": "Vertragsnummer",
+        "es": "Número de contrato"
+      },
+      "description": {
+        "en": "Customer or contract number shown in Mijn Greenchoice.",
+        "fr": "Numéro de client ou de contrat affiché dans Mijn Greenchoice.",
+        "de": "Kunden- oder Vertragsnummer aus Mijn Greenchoice.",
+        "es": "Número de cliente o de contrato que aparece en Mijn Greenchoice."
+      },
+      "placeholder": {
+        "en": "e.g. 1234567",
+        "fr": "ex. 1234567",
+        "de": "z. B. 1234567",
+        "es": "p. ej. 1234567"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the account is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture du compte, en secondes (5 minutes minimum).",
+        "de": "Wie oft das Konto gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura de la cuenta, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_changed",
+      "label": {
+        "en": "Price changed",
+        "fr": "Prix modifié",
+        "de": "Preis geändert",
+        "es": "Precio modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A tariff of the contract changed (every hour on a dynamic contract).",
+        "fr": "Un tarif du contrat a changé (chaque heure sur un contrat dynamique).",
+        "de": "Ein Tarif des Vertrags hat sich geändert (stündlich bei dynamischen Verträgen).",
+        "es": "Una tarifa del contrato ha cambiado (cada hora en un contrato dinámico)."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "energy",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Energy",
+            "fr": "Énergie",
+            "de": "Energie",
+            "es": "Energía"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "electricity",
+              "label": {
+                "en": "Electricity",
+                "fr": "Électricité",
+                "de": "Strom",
+                "es": "Electricidad"
+              }
+            },
+            {
+              "value": "feed_in",
+              "label": {
+                "en": "Feed-in",
+                "fr": "Reprise",
+                "de": "Einspeisung",
+                "es": "Inyección"
+              }
+            },
+            {
+              "value": "gas",
+              "label": {
+                "en": "Gas",
+                "fr": "Gaz",
+                "de": "Gas",
+                "es": "Gas"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "energy",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Energy",
+            "fr": "Énergie",
+            "de": "Energie",
+            "es": "Energía"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "New price",
+            "fr": "Nouveau prix",
+            "de": "Neuer Preis",
+            "es": "Nuevo precio"
+          }
+        },
+        {
+          "key": "previous_price",
+          "type": "number",
+          "label": {
+            "en": "Previous price",
+            "fr": "Ancien prix",
+            "de": "Vorheriger Preis",
+            "es": "Precio anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sync_failed",
+      "label": {
+        "en": "Greenchoice unreachable",
+        "fr": "Greenchoice injoignable",
+        "de": "Greenchoice nicht erreichbar",
+        "es": "Greenchoice inaccesible"
+      },
+      "description": {
+        "en": "The account could not be read (wrong password, service down). Fired once per outage.",
+        "fr": "Le compte n'a pas pu être lu (mot de passe erroné, service en panne). Une fois par panne.",
+        "de": "Das Konto konnte nicht gelesen werden (falsches Passwort, Dienst gestört). Einmal pro Ausfall.",
+        "es": "No se pudo leer la cuenta (contraseña errónea, servicio caído). Una vez por incidencia."
+      },
+      "variables": [
+        {
+          "key": "reason",
+          "type": "string",
+          "label": {
+            "en": "Reason",
+            "fr": "Raison",
+            "de": "Grund",
+            "es": "Motivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Greenchoice data",
+        "fr": "Actualiser les données Greenchoice",
+        "de": "Greenchoice-Daten aktualisieren",
+        "es": "Actualizar datos de Greenchoice"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the account now and return the current prices.",
+        "fr": "Lit le compte maintenant et renvoie les prix actuels.",
+        "de": "Liest das Konto jetzt und liefert die aktuellen Preise.",
+        "es": "Lee la cuenta ahora y devuelve los precios actuales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "electricity_price",
+          "type": "number",
+          "label": {
+            "en": "Electricity price (€/kWh)",
+            "fr": "Prix électricité (€/kWh)",
+            "de": "Strompreis (€/kWh)",
+            "es": "Precio electricidad (€/kWh)"
+          }
+        },
+        {
+          "key": "gas_price",
+          "type": "number",
+          "label": {
+            "en": "Gas price (€/m³)",
+            "fr": "Prix gaz (€/m³)",
+            "de": "Gaspreis (€/m³)",
+            "es": "Precio gas (€/m³)"
+          }
+        },
+        {
+          "key": "dynamic",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Dynamic contract",
+            "fr": "Contrat dynamique",
+            "de": "Dynamischer Vertrag",
+            "es": "Contrato dinámico"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "greenchoice_overview",
+      "label": {
+        "en": "Greenchoice overview",
+        "fr": "Aperçu Greenchoice",
+        "de": "Greenchoice-Übersicht",
+        "es": "Resumen Greenchoice"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Daily usage, current prices and connection status of the contract.",
+        "fr": "Consommation du jour, prix actuels et état de connexion du contrat.",
+        "de": "Tagesverbrauch, aktuelle Preise und Verbindungsstatus des Vertrags.",
+        "es": "Consumo del día, precios actuales y estado de conexión del contrato."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["NL"]
 }
